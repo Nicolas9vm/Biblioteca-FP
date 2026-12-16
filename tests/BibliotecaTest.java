@@ -1,5 +1,8 @@
 import biblioteca.Biblioteca;
 import biblioteca.Libro;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 
 public class BibliotecaTest {
@@ -12,7 +15,7 @@ public class BibliotecaTest {
         System.out.println("PASS: " + nombre);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         Biblioteca b = new Biblioteca();
         Libro a = b.agregar("Libro A", "Autor A");
         Libro c = b.agregar("Libro B", "Autor B");
@@ -34,6 +37,7 @@ public class BibliotecaTest {
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
         probarBusqueda();
         probarPlazos();
+        probarPersistencia();
         System.out.println(pruebas + " pruebas superadas.");
     }
 
@@ -76,5 +80,43 @@ public class BibliotecaTest {
         comprobar(b.devolver(l1.id()) && b.listar().get(0).fechaDevolucion() == null,
                 "Devolver elimina la fecha límite");
         comprobar(b.listarVencidos(hoy.plusDays(15)).isEmpty(), "Un libro devuelto no figura como vencido");
+    }
+
+    /** v1.3 — Persistencia en archivo (usa un archivo temporal). */
+    private static void probarPersistencia() throws IOException {
+        Path archivo = Files.createTempFile("biblioteca-test", ".csv");
+        try {
+            Biblioteca origen = new Biblioteca();
+            Libro a = origen.agregar("Título; con punto y coma", "Autor Ñandú");
+            origen.agregar("Libro B", "Autor B");
+            origen.prestar(a.id(), "María José", LocalDate.of(2027, 7, 1));
+            origen.guardar(archivo);
+
+            Biblioteca copia = new Biblioteca();
+            copia.cargar(archivo);
+            comprobar(copia.listar().equals(origen.listar()), "Guardar y cargar conserva todos los datos");
+            comprobar(copia.listar().get(0).titulo().equals("Título; con punto y coma"),
+                    "Se conservan ';' y tildes en el título");
+            comprobar(copia.listar().get(0).fechaDevolucion().equals(LocalDate.of(2027, 7, 15)),
+                    "Se conserva la fecha de devolución");
+            comprobar(copia.agregar("Libro C", "Autor C").id() == 3, "Los nuevos IDs continúan tras cargar");
+
+            Files.delete(archivo);
+            Biblioteca vacia = new Biblioteca();
+            vacia.cargar(archivo);
+            comprobar(vacia.listar().isEmpty(), "Archivo inexistente: catálogo vacío");
+
+            Files.writeString(archivo, "esto no es un CSV\n");
+            boolean error = false;
+            try {
+                vacia.cargar(archivo);
+            } catch (IOException ex) {
+                error = true;
+            }
+            comprobar(error, "Archivo dañado lanza IOException");
+            comprobar(Files.readString(archivo).equals("esto no es un CSV\n"), "El archivo dañado no se sobrescribe");
+        } finally {
+            Files.deleteIfExists(archivo);
+        }
     }
 }
