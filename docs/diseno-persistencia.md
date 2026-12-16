@@ -39,3 +39,44 @@ Hasta la v1.2 todos los datos residen en RAM y se pierden al salir (caso T10 de 
 | `tests/resultados-v1.3.md`                 | Registro de resultados.                                                |
 | `tests/README.md`                          | Actualizar el caso T10 (ya hay persistencia).                          |
 | `README.md`                                | Documentar la persistencia y la versión 1.3.                           |
+
+## 6. Formato del archivo
+
+Una línea por libro, cinco campos separados por `;`. Los textos (título, autor, prestatario) se codifican con `URLEncoder` para que un `;` dentro del título no rompa el formato. Los campos vacíos indican `null`.
+
+```
+1;Don+Quijote+de+la+Mancha;Miguel+de+Cervantes;Ana;2027-07-15
+2;La+metamorfosis;Franz+Kafka;;
+```
+
+| Campo | Contenido                                                  |
+| ----- | ---------------------------------------------------------- |
+| 1     | ID (entero)                                                |
+| 2     | Título codificado                                          |
+| 3     | Autor codificado                                           |
+| 4     | Prestatario codificado, vacío si está disponible           |
+| 5     | Fecha de devolución `AAAA-MM-DD`, vacía si está disponible |
+
+## 7. Flujo de ejecución
+
+1. `Main` comprueba si existe `data/biblioteca.csv`.
+2. Si existe → `Biblioteca.cargar`; si falla, muestra el error y termina sin tocar el archivo.
+3. Si no existe → se añaden los dos libros de ejemplo.
+4. Tras cada operación que modifica el catálogo → `Biblioteca.guardar`.
+
+## 8. Casos límite
+
+| Situación                                       | Comportamiento esperado                               |
+| ----------------------------------------------- | ----------------------------------------------------- |
+| Primera ejecución sin `data/`                   | Catálogo inicial y creación de la carpeta al guardar. |
+| Título con `;`                                  | Se guarda y se recupera igual.                        |
+| Archivo con líneas incorrectas                  | Mensaje de error, programa termina, archivo intacto.  |
+| Carpeta `data/` borrada con el programa abierto | Se vuelve a crear al guardar.                         |
+
+## 9. Criterios de aceptación
+
+- [ ] Los libros añadidos siguen en la lista tras cerrar y reabrir el programa.
+- [ ] Los préstamos y sus fechas límite se conservan.
+- [ ] Los IDs nuevos no chocan con los existentes.
+- [ ] Un archivo dañado no se sobrescribe.
+- [ ] `data/` no aparece en `git status`.
