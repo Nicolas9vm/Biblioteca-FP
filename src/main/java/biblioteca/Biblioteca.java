@@ -1,6 +1,7 @@
 package biblioteca;
 
 import java.text.Normalizer;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -9,11 +10,13 @@ import java.util.Map;
 
 /** Lógica de negocio del catálogo y los préstamos. */
 public class Biblioteca {
+
+    public static final int PLAZO_DIAS = 14;
     private final Map<Integer, Libro> libros = new LinkedHashMap<>();
     private int siguienteId = 1;
 
     public Libro agregar(String titulo, String autor) {
-        Libro libro = new Libro(siguienteId, validar(titulo), validar(autor), null);
+        Libro libro = new Libro(siguienteId, validar(titulo), validar(autor), null, null);
         libros.put(siguienteId++, libro);
         return libro;
     }
@@ -38,10 +41,18 @@ public class Biblioteca {
     }
 
     public boolean prestar(int id, String persona) {
+        return prestar(id, persona, LocalDate.now());
+    }
+
+    /**
+     * Presta un libro indicando la fecha de hoy; la devolución vence PLAZO_DIAS
+     * días después.
+     */
+    public boolean prestar(int id, String persona, LocalDate hoy) {
         Libro libro = libros.get(id);
         if (libro == null || !libro.disponible())
             return false;
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona)));
+        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona), hoy.plusDays(PLAZO_DIAS)));
         return true;
     }
 
@@ -49,7 +60,7 @@ public class Biblioteca {
         Libro libro = libros.get(id);
         if (libro == null || libro.disponible())
             return false;
-        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), null));
+        libros.put(id, new Libro(id, libro.titulo(), libro.autor(), null, null));
         return true;
     }
 
