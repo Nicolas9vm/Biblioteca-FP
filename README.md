@@ -1,6 +1,6 @@
-# Biblioteca-FP v1.0 — Reto 1.2
+# Biblioteca-FP v1.1 — Reto 1.2
 
-Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, prestar, devolver y eliminar libros disponibles. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
+Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, buscar, prestar, devolver y eliminar libros disponibles. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
 
 ## 1. Requisitos e instalación
 
@@ -32,22 +32,23 @@ java -cp out biblioteca.Main
 
 ## 3. Uso
 
-| Opción | Acción |
-|---|---|
-| 1 | Listar libros, ID, título, autor y estado. |
-| 2 | Añadir un libro con título y autor. |
-| 3 | Prestar un libro disponible indicando ID y prestatario. |
-| 4 | Devolver un libro prestado indicando ID. |
-| 5 | Eliminar un libro disponible por ID. |
-| 0 | Salir. |
+| Opción | Acción                                                                                |
+| ------ | ------------------------------------------------------------------------------------- |
+| 1      | Listar libros, ID, título, autor y estado.                                            |
+| 2      | Añadir un libro con título y autor.                                                   |
+| 3      | Prestar un libro disponible indicando ID y prestatario.                               |
+| 4      | Devolver un libro prestado indicando ID.                                              |
+| 5      | Eliminar un libro disponible por ID.                                                  |
+| 6      | Buscar libros por parte del título o del autor (sin distinguir mayúsculas ni tildes). |
+| 0      | Salir.                                                                                |
 
 ## 4. Estructura
 
 - `src/main/java/biblioteca/Main.java`: menú y entrada/salida de consola.
 - `src/main/java/biblioteca/Libro.java`: modelo de datos.
 - `src/main/java/biblioteca/Biblioteca.java`: catálogo, préstamos y validaciones.
-- `docs/`: arquitectura y documentación de las próximas versiones.
-- `tests/`: pruebas iniciales e informes futuros.
+- `docs/`: arquitectura y diseños de cada versión (por ejemplo, [búsqueda](docs/diseno-busqueda.md)).
+- `tests/`: pruebas automáticas, casos manuales e informes de resultados (por ejemplo, [v1.1](tests/resultados-v1.1.md)).
 - `.github/`: plantillas de Issues, PR y guías de ramas, commits, Milestones y Releases.
 - `.gitignore`: excluye binarios, archivos locales y datos generados.
 
@@ -69,3 +70,10 @@ Cada alumno debe crear y gestionar su propio repositorio, completar las tres Mil
 Publicar la versión inicial en `main`, crear `develop` desde ella y publicar ambas ramas. Crear una rama por Issue. Las ramas DOCS y FEATURE parten de develop; TEST puede partir de FEATURE para probar la mejora. Cuando las tres tareas estén listas, abrir las PR e integrar en orden DOCS, FEATURE y TEST mediante merge commits. Las PR de Issues apuntan a `develop` (usar `Refs #N`). Al integrar las tres tareas de una Milestone en `develop`, abrir una PR de `develop` a `main` con `Closes #N` para cada Issue que se completa. Revisar personalmente los cambios, integrar, actualizar ramas y crear el tag/release correspondiente. No trabajar directamente en `main` ni `develop`. Consultar [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 Las plantillas de ramas, commits, Milestones y Releases se consultan manualmente. Crear las etiquetas que falten antes de abrir Issues. No subir `out/` ni datos locales.
+
+## 7. Historial de versiones
+
+| Versión | Mejora                                        | Diseño                               | Resultados de pruebas                  |
+| ------- | --------------------------------------------- | ------------------------------------ | -------------------------------------- |
+| v1.0    | Versión inicial del catálogo y los préstamos. | [arquitectura](docs/arquitectura.md) | [pruebas iniciales](tests/README.md)   |
+| v1.1    | Búsqueda por título y autor.                  | [diseño](docs/diseno-busqueda.md)    | [resultados](tests/resultados-v1.1.md) |
