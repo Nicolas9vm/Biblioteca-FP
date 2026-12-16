@@ -1,6 +1,6 @@
-# Biblioteca-FP v1.1 — Reto 1.2
+# Biblioteca-FP v1.2 — Reto 1.2
 
-Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, buscar, prestar, devolver y eliminar libros disponibles. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
+Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, buscar, prestar (con plazo de 14 días), devolver y eliminar libros disponibles, y consultar los préstamos vencidos. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
 
 ## 1. Requisitos e instalación
 
@@ -32,22 +32,23 @@ java -cp out biblioteca.Main
 
 ## 3. Uso
 
-| Opción | Acción                                                                                |
-| ------ | ------------------------------------------------------------------------------------- |
-| 1      | Listar libros, ID, título, autor y estado.                                            |
-| 2      | Añadir un libro con título y autor.                                                   |
-| 3      | Prestar un libro disponible indicando ID y prestatario.                               |
-| 4      | Devolver un libro prestado indicando ID.                                              |
-| 5      | Eliminar un libro disponible por ID.                                                  |
-| 6      | Buscar libros por parte del título o del autor (sin distinguir mayúsculas ni tildes). |
-| 0      | Salir.                                                                                |
+| Opción | Acción                                                                                   |
+| ------ | ---------------------------------------------------------------------------------------- |
+| 1      | Listar libros, ID, título, autor y estado.                                               |
+| 2      | Añadir un libro con título y autor.                                                      |
+| 3      | Prestar un libro disponible indicando ID y prestatario; se fija la devolución a 14 días. |
+| 4      | Devolver un libro prestado indicando ID.                                                 |
+| 5      | Eliminar un libro disponible por ID.                                                     |
+| 6      | Buscar libros por parte del título o del autor (sin distinguir mayúsculas ni tildes).    |
+| 7      | Ver los préstamos vencidos (fecha límite anterior a hoy).                                |
+| 0      | Salir.                                                                                   |
 
 ## 4. Estructura
 
 - `src/main/java/biblioteca/Main.java`: menú y entrada/salida de consola.
 - `src/main/java/biblioteca/Libro.java`: modelo de datos.
 - `src/main/java/biblioteca/Biblioteca.java`: catálogo, préstamos y validaciones.
-- `docs/`: arquitectura y diseños de cada versión (por ejemplo, [búsqueda](docs/diseno-busqueda.md)).
+- `docs/`: arquitectura y diseños de cada versión (por ejemplo, [búsqueda](docs/diseno-busqueda.md) y [plazos](docs/diseno-plazos.md)).
 - `tests/`: pruebas automáticas, casos manuales e informes de resultados (por ejemplo, [v1.1](tests/resultados-v1.1.md)).
 - `.github/`: plantillas de Issues, PR y guías de ramas, commits, Milestones y Releases.
 - `.gitignore`: excluye binarios, archivos locales y datos generados.
@@ -77,3 +78,4 @@ Las plantillas de ramas, commits, Milestones y Releases se consultan manualmente
 | ------- | --------------------------------------------- | ------------------------------------ | -------------------------------------- |
 | v1.0    | Versión inicial del catálogo y los préstamos. | [arquitectura](docs/arquitectura.md) | [pruebas iniciales](tests/README.md)   |
 | v1.1    | Búsqueda por título y autor.                  | [diseño](docs/diseno-busqueda.md)    | [resultados](tests/resultados-v1.1.md) |
+| v1.2    | Plazo de devolución y préstamos vencidos.     | [diseño](docs/diseno-plazos.md)      | [resultados](tests/resultados-v1.2.md) |
