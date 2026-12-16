@@ -1,8 +1,10 @@
 package biblioteca;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /** Lógica de negocio del catálogo y los préstamos. */
@@ -20,23 +22,41 @@ public class Biblioteca {
         return new ArrayList<>(libros.values());
     }
 
+    /**
+     * Busca libros cuyo título o autor contengan el texto, sin distinguir
+     * mayúsculas ni tildes.
+     */
+    public List<Libro> buscar(String texto) {
+        String consulta = normalizar(validar(texto));
+        List<Libro> resultado = new ArrayList<>();
+        for (Libro libro : libros.values()) {
+            if (normalizar(libro.titulo()).contains(consulta) || normalizar(libro.autor()).contains(consulta)) {
+                resultado.add(libro);
+            }
+        }
+        return resultado;
+    }
+
     public boolean prestar(int id, String persona) {
         Libro libro = libros.get(id);
-        if (libro == null || !libro.disponible()) return false;
+        if (libro == null || !libro.disponible())
+            return false;
         libros.put(id, new Libro(id, libro.titulo(), libro.autor(), validar(persona)));
         return true;
     }
 
     public boolean devolver(int id) {
         Libro libro = libros.get(id);
-        if (libro == null || libro.disponible()) return false;
+        if (libro == null || libro.disponible())
+            return false;
         libros.put(id, new Libro(id, libro.titulo(), libro.autor(), null));
         return true;
     }
 
     public boolean eliminar(int id) {
         Libro libro = libros.get(id);
-        if (libro == null || !libro.disponible()) return false;
+        if (libro == null || !libro.disponible())
+            return false;
         libros.remove(id);
         return true;
     }
@@ -46,5 +66,11 @@ public class Biblioteca {
             throw new IllegalArgumentException("El texto no puede estar vacío.");
         }
         return texto.strip();
+    }
+
+    private static String normalizar(String texto) {
+        return Normalizer.normalize(texto, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT);
     }
 }
