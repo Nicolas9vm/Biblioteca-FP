@@ -1,5 +1,6 @@
 package biblioteca;
 
+import java.time.LocalDate;
 import java.util.Scanner;
 
 /** Interfaz de consola. */
@@ -10,9 +11,9 @@ public class Main {
         biblioteca.agregar("La metamorfosis", "Franz Kafka");
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.1 ===");
+                System.out.println("\n=== Biblioteca-FP v1.2 ===");
                 System.out.println(
-                        "1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar libros\n0. Salir");
+                        "1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar libros\n7. Ver préstamos vencidos\n0. Salir");
                 System.out.print("Opción: ");
                 if (!entrada.hasNextLine())
                     return;
@@ -54,6 +55,13 @@ public class Main {
                             for (Libro libro : resultados)
                                 imprimir(libro);
                         }
+                        case "7" -> {
+                            var vencidos = biblioteca.listarVencidos(LocalDate.now());
+                            if (vencidos.isEmpty())
+                                System.out.println("No hay préstamos vencidos.");
+                            for (Libro libro : vencidos)
+                                imprimir(libro);
+                        }
                         case "0" -> {
                             System.out.println("Hasta pronto.");
                             return;
@@ -70,7 +78,8 @@ public class Main {
     }
 
     private static void imprimir(Libro libro) {
-        String estado = libro.disponible() ? "Disponible" : "Prestado a " + libro.prestatario();
+        String estado = libro.disponible() ? "Disponible"
+                : "Prestado a " + libro.prestatario() + " (devolver antes del " + libro.fechaDevolucion() + ")";
         System.out.printf("%d | %s | %s | %s%n", libro.id(), libro.titulo(), libro.autor(), estado);
     }
 

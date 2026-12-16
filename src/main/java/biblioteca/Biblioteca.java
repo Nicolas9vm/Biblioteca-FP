@@ -56,6 +56,19 @@ public class Biblioteca {
         return true;
     }
 
+    /**
+     * Devuelve los libros prestados cuya fecha límite es anterior a la fecha
+     * indicada.
+     */
+    public List<Libro> listarVencidos(LocalDate hoy) {
+        List<Libro> vencidos = new ArrayList<>();
+        for (Libro libro : libros.values()) {
+            if (!libro.disponible() && libro.fechaDevolucion().isBefore(hoy))
+                vencidos.add(libro);
+        }
+        return vencidos;
+    }
+
     public boolean devolver(int id) {
         Libro libro = libros.get(id);
         if (libro == null || libro.disponible())
