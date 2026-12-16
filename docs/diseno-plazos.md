@@ -38,3 +38,37 @@ Hasta la v1.1 un libro prestado solo guarda el nombre del prestatario. No hay fo
 | `tests/BibliotecaTest.java`                | Pruebas de plazos y vencimientos con fechas fijas.                           |
 | `tests/resultados-v1.2.md`                 | Registro de resultados.                                                      |
 | `README.md`                                | Documentar la opción 7 y la versión 1.2.                                     |
+
+## 6. Modelo de datos
+
+```
+Libro(int id, String titulo, String autor, String prestatario, LocalDate fechaDevolucion)
+```
+
+| Estado     | prestatario | fechaDevolucion              |
+| ---------- | ----------- | ---------------------------- |
+| Disponible | `null`      | `null`                       |
+| Prestado   | nombre      | fecha del préstamo + 14 días |
+
+## 7. Flujo del menú
+
+1. **Prestar (opción 3):** `Biblioteca.prestar` guarda la fecha límite. En el listado aparece `Prestado a Ana (devolver antes del 2027-04-15)`.
+2. **Ver préstamos vencidos (opción 7):** `Main` llama a `Biblioteca.listarVencidos(LocalDate.now())` e imprime cada libro; si la lista está vacía muestra «No hay préstamos vencidos.»
+
+## 8. Casos límite
+
+| Situación                        | Comportamiento esperado                             |
+| -------------------------------- | --------------------------------------------------- |
+| Préstamo el 1 de abril           | Fecha límite: 15 de abril.                          |
+| Hoy es el día límite             | No está vencido.                                    |
+| Hoy es un día después del límite | Aparece como vencido.                               |
+| Libro devuelto                   | Su fecha límite desaparece y deja de estar vencido. |
+| Libro disponible                 | Nunca aparece como vencido.                         |
+
+## 9. Criterios de aceptación
+
+- [ ] Al prestar se calcula la fecha a 14 días.
+- [ ] El listado muestra la fecha de los libros prestados.
+- [ ] La opción 7 lista solo los préstamos con fecha anterior a hoy.
+- [ ] Devolver un libro borra su fecha límite.
+- [ ] Las pruebas automáticas usan fechas fijas, no la fecha del sistema.
