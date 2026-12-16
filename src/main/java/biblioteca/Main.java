@@ -1,17 +1,32 @@
 package biblioteca;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.Scanner;
 
 /** Interfaz de consola. */
 public class Main {
+    private static final Path ARCHIVO = Path.of("data", "biblioteca.csv");
+
     public static void main(String[] args) {
         Biblioteca biblioteca = new Biblioteca();
-        biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
-        biblioteca.agregar("La metamorfosis", "Franz Kafka");
+        if (Files.exists(ARCHIVO)) {
+            try {
+                biblioteca.cargar(ARCHIVO);
+                System.out.println("Catálogo cargado desde " + ARCHIVO);
+            } catch (IOException ex) {
+                System.out.println("No se pudo cargar el catálogo (el archivo no se modifica): " + ex.getMessage());
+                return;
+            }
+        } else {
+            biblioteca.agregar("Don Quijote de la Mancha", "Miguel de Cervantes");
+            biblioteca.agregar("La metamorfosis", "Franz Kafka");
+        }
         try (Scanner entrada = new Scanner(System.in)) {
             while (true) {
-                System.out.println("\n=== Biblioteca-FP v1.2 ===");
+                System.out.println("\n=== Biblioteca-FP v1.3 ===");
                 System.out.println(
                         "1. Listar libros\n2. Añadir libro\n3. Prestar libro\n4. Devolver libro\n5. Eliminar libro\n6. Buscar libros\n7. Ver préstamos vencidos\n0. Salir");
                 System.out.print("Opción: ");
@@ -31,22 +46,31 @@ public class Main {
                             String autor = leer(entrada, "Autor: ");
                             Libro libro = biblioteca.agregar(titulo, autor);
                             System.out.println("Libro añadido. ID: " + libro.id());
+                            guardar(biblioteca);
                         }
                         case "3" -> {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
                             String persona = leer(entrada, "Nombre del prestatario: ");
-                            System.out.println(biblioteca.prestar(id, persona) ? "Préstamo registrado."
-                                    : "Libro inexistente o no disponible.");
+                            boolean prestado = biblioteca.prestar(id, persona);
+                            System.out
+                                    .println(prestado ? "Préstamo registrado." : "Libro inexistente o no disponible.");
+                            if (prestado)
+                                guardar(biblioteca);
                         }
                         case "4" -> {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
-                            System.out.println(biblioteca.devolver(id) ? "Devolución registrada."
-                                    : "Libro inexistente o no prestado.");
+                            boolean devuelto = biblioteca.devolver(id);
+                            System.out
+                                    .println(devuelto ? "Devolución registrada." : "Libro inexistente o no prestado.");
+                            if (devuelto)
+                                guardar(biblioteca);
                         }
                         case "5" -> {
                             int id = Integer.parseInt(leer(entrada, "ID: "));
-                            System.out.println(
-                                    biblioteca.eliminar(id) ? "Libro eliminado." : "Libro inexistente o prestado.");
+                            boolean eliminado = biblioteca.eliminar(id);
+                            System.out.println(eliminado ? "Libro eliminado." : "Libro inexistente o prestado.");
+                            if (eliminado)
+                                guardar(biblioteca);
                         }
                         case "6" -> {
                             var resultados = biblioteca.buscar(leer(entrada, "Texto a buscar: "));
@@ -74,6 +98,14 @@ public class Main {
                     return;
                 }
             }
+        }
+    }
+
+    private static void guardar(Biblioteca biblioteca) {
+        try {
+            biblioteca.guardar(ARCHIVO);
+        } catch (IOException ex) {
+            System.out.println("Aviso: no se pudo guardar el catálogo: " + ex.getMessage());
         }
     }
 

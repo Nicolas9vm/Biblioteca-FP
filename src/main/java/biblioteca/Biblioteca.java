@@ -1,7 +1,14 @@
 package biblioteca;
 
+import java.io.IOException;
+import java.net.URLDecoder;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.text.Normalizer;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -83,6 +90,64 @@ public class Biblioteca {
             return false;
         libros.remove(id);
         return true;
+    }
+
+    /**
+     * Guarda el catálogo en un archivo CSV (UTF-8):
+     * id;título;autor;prestatario;fecha.
+     */
+    public void guardar(Path archivo) throws IOException {
+        List<String> lineas = new ArrayList<>();
+        for (Libro libro : libros.values()) {
+            lineas.add(String.join(";",
+                    String.valueOf(libro.id()),
+                    codificar(libro.titulo()),
+                    codificar(libro.autor()),
+                    codificar(libro.prestatario()),
+                    libro.fechaDevolucion() == null ? "" : libro.fechaDevolucion().toString()));
+        }
+        Path carpeta = archivo.toAbsolutePath().getParent();
+        if (carpeta != null)
+            Files.createDirectories(carpeta);
+        Files.write(archivo, lineas, StandardCharsets.UTF_8);
+    }
+
+    /**
+     * Carga el catálogo desde un archivo. Si el archivo no existe, deja el catálogo
+     * vacío.
+     */
+    public void cargar(Path archivo) throws IOException {
+        Map<Integer, Libro> leidos = new LinkedHashMap<>();
+        int maxId = 0;
+        if (Files.exists(archivo)) {
+            for (String linea : Files.readAllLines(archivo, StandardCharsets.UTF_8)) {
+                if (linea.isBlank())
+                    continue;
+                String[] c = linea.split(";", -1);
+                if (c.length != 5)
+                    throw new IOException("Línea con formato incorrecto: " + linea);
+                try {
+                    int id = Integer.parseInt(c[0]);
+                    String prestatario = c[3].isEmpty() ? null : decodificar(c[3]);
+                    LocalDate fecha = c[4].isEmpty() ? null : LocalDate.parse(c[4]);
+                    leidos.put(id, new Libro(id, decodificar(c[1]), decodificar(c[2]), prestatario, fecha));
+                    maxId = Math.max(maxId, id);
+                } catch (NumberFormatException | DateTimeParseException ex) {
+                    throw new IOException("Datos incorrectos en la línea: " + linea, ex);
+                }
+            }
+        }
+        libros.clear();
+        libros.putAll(leidos);
+        siguienteId = maxId + 1;
+    }
+
+    private static String codificar(String texto) {
+        return texto == null ? "" : URLEncoder.encode(texto, StandardCharsets.UTF_8);
+    }
+
+    private static String decodificar(String texto) {
+        return URLDecoder.decode(texto, StandardCharsets.UTF_8);
     }
 
     private static String validar(String texto) {

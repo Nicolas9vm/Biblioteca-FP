@@ -16,3 +16,4 @@ Los datos residen en RAM. Esta versión no implementa búsquedas, categorías, p
 
 - [v1.1 — Búsqueda por título y autor](diseno-busqueda.md)
 - [v1.2 — Plazo de devolución y préstamos vencidos](diseno-plazos.md)
+- [v1.3 — Persistencia en archivo](diseno-persistencia.md)
