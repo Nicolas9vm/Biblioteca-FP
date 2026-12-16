@@ -1,6 +1,6 @@
-# Biblioteca-FP v1.2 — Reto 1.2
+# Biblioteca-FP v1.3 — Reto 1.2
 
-Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, buscar, prestar (con plazo de 14 días), devolver y eliminar libros disponibles, y consultar los préstamos vencidos. Incluye dos libros de ejemplo al arrancar. Los datos se mantienen en memoria y se pierden al cerrar. No requiere Maven, Gradle ni base de datos.
+Aplicación de consola en Java para gestionar el catálogo y los préstamos de una biblioteca. Permite añadir, listar, buscar, prestar (con plazo de 14 días), devolver y eliminar libros disponibles, y consultar los préstamos vencidos. Incluye dos libros de ejemplo la primera vez que arranca. Los datos se guardan automáticamente en `data/biblioteca.csv` y se recuperan al volver a abrir el programa. No requiere Maven, Gradle ni base de datos.
 
 ## 1. Requisitos e instalación
 
@@ -43,15 +43,17 @@ java -cp out biblioteca.Main
 | 7      | Ver los préstamos vencidos (fecha límite anterior a hoy).                                |
 | 0      | Salir.                                                                                   |
 
+Tras cada cambio (añadir, prestar, devolver, eliminar) el catálogo se guarda en `data/biblioteca.csv`. Para volver al catálogo inicial basta con borrar la carpeta `data/`. Si el archivo está dañado, el programa lo indica y no lo sobrescribe.
+
 ## 4. Estructura
 
 - `src/main/java/biblioteca/Main.java`: menú y entrada/salida de consola.
 - `src/main/java/biblioteca/Libro.java`: modelo de datos.
 - `src/main/java/biblioteca/Biblioteca.java`: catálogo, préstamos y validaciones.
-- `docs/`: arquitectura y diseños de cada versión (por ejemplo, [búsqueda](docs/diseno-busqueda.md) y [plazos](docs/diseno-plazos.md)).
+- `docs/`: arquitectura y diseños de cada versión (por ejemplo, [búsqueda](docs/diseno-busqueda.md), [plazos](docs/diseno-plazos.md) y [persistencia](docs/diseno-persistencia.md)).
 - `tests/`: pruebas automáticas, casos manuales e informes de resultados (por ejemplo, [v1.1](tests/resultados-v1.1.md)).
 - `.github/`: plantillas de Issues, PR y guías de ramas, commits, Milestones y Releases.
-- `.gitignore`: excluye binarios, archivos locales y datos generados.
+- `.gitignore`: excluye binarios, archivos locales y datos generados (`data/`).
 
 ## 5. Pruebas
 
@@ -74,8 +76,9 @@ Las plantillas de ramas, commits, Milestones y Releases se consultan manualmente
 
 ## 7. Historial de versiones
 
-| Versión | Mejora                                        | Diseño                               | Resultados de pruebas                  |
-| ------- | --------------------------------------------- | ------------------------------------ | -------------------------------------- |
-| v1.0    | Versión inicial del catálogo y los préstamos. | [arquitectura](docs/arquitectura.md) | [pruebas iniciales](tests/README.md)   |
-| v1.1    | Búsqueda por título y autor.                  | [diseño](docs/diseno-busqueda.md)    | [resultados](tests/resultados-v1.1.md) |
-| v1.2    | Plazo de devolución y préstamos vencidos.     | [diseño](docs/diseno-plazos.md)      | [resultados](tests/resultados-v1.2.md) |
+| Versión | Mejora                                        | Diseño                                | Resultados de pruebas                  |
+| ------- | --------------------------------------------- | ------------------------------------- | -------------------------------------- |
+| v1.0    | Versión inicial del catálogo y los préstamos. | [arquitectura](docs/arquitectura.md)  | [pruebas iniciales](tests/README.md)   |
+| v1.1    | Búsqueda por título y autor.                  | [diseño](docs/diseno-busqueda.md)     | [resultados](tests/resultados-v1.1.md) |
+| v1.2    | Plazo de devolución y préstamos vencidos.     | [diseño](docs/diseno-plazos.md)       | [resultados](tests/resultados-v1.2.md) |
+| v1.3    | Persistencia del catálogo en archivo.         | [diseño](docs/diseno-persistencia.md) | [resultados](tests/resultados-v1.3.md) |
