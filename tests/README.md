@@ -20,9 +20,13 @@ Ejecutar las pruebas automatizadas indicadas en el README principal. No requiere
 | T12 | Buscar `CERVÁNTES` (v1.1)                         | Se ignoran mayúsculas y tildes; aparece Cervantes.     |
 | T13 | Buscar `zzz` (v1.1)                               | «Sin resultados.»                                      |
 | T14 | Buscar con texto vacío (v1.1)                     | Mensaje de error; el programa continúa.                |
+| T15 | Prestar el libro 1 y listar (v1.2)                | Aparece la fecha límite (hoy + 14 días).               |
+| T16 | Opción 7 con préstamos recientes (v1.2)           | «No hay préstamos vencidos.»                           |
+| T17 | Devolver el libro prestado y listar (v1.2)        | «Disponible», sin fecha límite.                        |
 
 Para cada nueva Milestone, añadir casos de prueba y registrar resultados esperados, obtenidos y PASS/FAIL.
 
 ## Informes de resultados
 
 - [v1.1 — Búsqueda por título y autor](resultados-v1.1.md)
+- [v1.2 — Plazo de devolución y préstamos vencidos](resultados-v1.2.md)
