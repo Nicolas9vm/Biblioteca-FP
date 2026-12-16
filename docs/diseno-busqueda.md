@@ -37,3 +37,34 @@ Con el catálogo completo en pantalla (opción 1) encontrar un libro es lento cu
 | `tests/BibliotecaTest.java`                | Pruebas automáticas de la búsqueda.                                 |
 | `tests/resultados-v1.1.md`                 | Registro de resultados de las pruebas.                              |
 | `README.md`                                | Documentar la opción 6 y la versión 1.1.                            |
+
+## 6. Flujo del menú
+
+1. El usuario elige la opción `6` («Buscar libros»).
+2. El programa pide «Texto a buscar:».
+3. `Main` llama a `Biblioteca.buscar(texto)`.
+4. Si la lista devuelta está vacía se muestra «Sin resultados.»; si no, se imprime una línea por libro.
+
+```
+Opción: 6
+Texto a buscar: kafka
+2 | La metamorfosis | Franz Kafka | Disponible
+```
+
+## 7. Casos límite
+
+| Entrada                     | Comportamiento esperado                                 |
+| --------------------------- | ------------------------------------------------------- |
+| `QUIJOTE` / `quijote`       | Mismo resultado: se ignoran las mayúsculas.             |
+| `cervántes`                 | Encuentra `Miguel de Cervantes`: se ignoran las tildes. |
+| `   ` (solo espacios)       | `Entrada no válida: El texto no puede estar vacío.`     |
+| `zzz`                       | `Sin resultados.`                                       |
+| Libro prestado que coincide | Aparece con el estado `Prestado a …`.                   |
+
+## 8. Criterios de aceptación
+
+- [ ] La opción 6 aparece en el menú.
+- [ ] Buscar por una parte del título devuelve los libros esperados.
+- [ ] Buscar por una parte del autor devuelve los libros esperados.
+- [ ] La búsqueda ignora mayúsculas y tildes.
+- [ ] Un texto vacío se rechaza y el programa continúa.
