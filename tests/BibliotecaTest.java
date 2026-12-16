@@ -1,5 +1,6 @@
 import biblioteca.Biblioteca;
 import biblioteca.Libro;
+import java.time.LocalDate;
 
 public class BibliotecaTest {
     private static int pruebas = 0;
@@ -32,6 +33,7 @@ public class BibliotecaTest {
         }
         comprobar(invalido && b.listar().size() == 1, "Validación de título vacío");
         probarBusqueda();
+        probarPlazos();
         System.out.println(pruebas + " pruebas superadas.");
     }
 
@@ -55,5 +57,24 @@ public class BibliotecaTest {
             invalido = true;
         }
         comprobar(invalido, "Texto de búsqueda vacío rechazado");
+    }
+
+    /** v1.2 — Plazo de devolución y préstamos vencidos (fechas fijas). */
+    private static void probarPlazos() {
+        Biblioteca b = new Biblioteca();
+        Libro l1 = b.agregar("Libro 1", "Autor 1");
+        Libro l2 = b.agregar("Libro 2", "Autor 2");
+        LocalDate hoy = LocalDate.of(2027, 4, 1);
+        comprobar(l1.fechaDevolucion() == null, "Libro disponible sin fecha de devolución");
+        b.prestar(l1.id(), "Ana", hoy);
+        comprobar(b.listar().get(0).fechaDevolucion().equals(hoy.plusDays(Biblioteca.PLAZO_DIAS)),
+                "Préstamo con fecha límite a 14 días");
+        b.prestar(l2.id(), "Luis", hoy.plusDays(10));
+        comprobar(b.listarVencidos(hoy.plusDays(Biblioteca.PLAZO_DIAS)).isEmpty(), "El día límite no está vencido");
+        comprobar(b.listarVencidos(hoy.plusDays(15)).size() == 1, "Solo vence el préstamo antiguo");
+        comprobar(b.listarVencidos(hoy.plusDays(15)).get(0).id() == l1.id(), "El vencido es el libro correcto");
+        comprobar(b.devolver(l1.id()) && b.listar().get(0).fechaDevolucion() == null,
+                "Devolver elimina la fecha límite");
+        comprobar(b.listarVencidos(hoy.plusDays(15)).isEmpty(), "Un libro devuelto no figura como vencido");
     }
 }
